@@ -32,12 +32,7 @@ namespace esphome
                                       climate::CLIMATE_FAN_LOW,
                                       climate::CLIMATE_FAN_AUTO});
 
-      {
-        static const char *CUSTOM_FAN_MODES[] = {"Turbo"};
-        for (const auto &mode : CUSTOM_FAN_MODES) {
-          traits.add_supported_custom_fan_mode(mode.c_str());
-        }
-      }
+      
       {
         auto supported = device->get_supported_alt_modes();
         if (!supported->empty())
