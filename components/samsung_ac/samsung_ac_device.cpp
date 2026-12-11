@@ -42,25 +42,12 @@ namespace esphome
         auto supported = device->get_supported_alt_modes();
         if (!supported->empty())
         {
-          std::vector<const char *> custom_presets;
-
           for (const AltModeDesc &mode : *supported)
           {
             auto preset = altmodename_to_preset(mode.name);
             if (preset.has_value())
             {
               traits.add_supported_preset(preset.value());
-            }
-            else
-            {
-              custom_presets.push_back(mode.name.c_str());
-            }
-          }
-
-          if (!custom_presets.empty())
-          {
-            for (const auto &preset : custom_presets) {
-              traits.add_supported_custom_preset(preset.c_str());
             }
           }
         }
