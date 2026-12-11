@@ -37,7 +37,7 @@ namespace esphome
         for (const auto &mode : CUSTOM_FAN_MODES) {
           traits.add_supported_custom_fan_mode(mode.c_str());
         }
-
+      }
       {
         auto supported = device->get_supported_alt_modes();
         if (!supported->empty())
