@@ -34,8 +34,9 @@ namespace esphome
 
       {
         static const char *CUSTOM_FAN_MODES[] = {"Turbo"};
-        traits.set_supported_custom_fan_modes(CUSTOM_FAN_MODES);
-      }
+        for (const auto &mode : CUSTOM_FAN_MODES) {
+          traits.add_supported_custom_fan_mode(mode.c_str());
+        }
 
       {
         auto supported = device->get_supported_alt_modes();
@@ -58,7 +59,9 @@ namespace esphome
 
           if (!custom_presets.empty())
           {
-            traits.set_supported_custom_presets(custom_presets);
+            for (const auto &preset : custom_presets) {
+              traits.add_supported_custom_preset(preset.c_str());
+            }
           }
         }
       }
