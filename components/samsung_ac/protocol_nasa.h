@@ -71,7 +71,6 @@ namespace esphome
             Undefiend = 0,
             ENUM_in_operation_power = 0x4000,
             ENUM_in_operation_power_zone2 = 0x411E,
-            ENUM_in_operation_water_pump = 0x4089,
             ENUM_in_main_switch = 0x040A,
             ENUM_in_quiet_mode = 0x4046,
             ENUM_in_operation = 0x4063,

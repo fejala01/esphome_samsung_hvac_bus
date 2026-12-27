@@ -415,14 +415,6 @@ namespace esphome
                 power_zone2.value = request.power_zone2.value() ? 1 : 0;
                 packet.messages.push_back(power_zone2);
             }
-            
-            if (request.water_pump)
-            {
-                packet = Packet::createa_partial(Address::parse(address), DataType::Request);
-                MessageSet water_pump(MessageNumber::ENUM_in_operation_water_pump);
-                water_pump.value = request.water_pump.value() ? 1 : 0;
-                packet.messages.push_back(water_pump);
-            }
 
 
             if (request.main_switch)
@@ -2782,13 +2774,6 @@ namespace esphome
             {
                 LOG_MESSAGE(ENUM_in_operation_power_zone2, (double)message.value, source, dest);
                 target->set_power_zone2(source, message.value != 0);
-                break;
-            }
-
-            case MessageNumber::ENUM_in_operation_water_pump:
-            {
-                LOG_MESSAGE(ENUM_in_operation_water_pump, (double)message.value, source, dest);
-                target->set_operation_water_pump(source, message.value != 0);
                 break;
             }
 

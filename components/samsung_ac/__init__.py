@@ -100,7 +100,6 @@ CONF_DEVICE_FSV_READ8 = "fsv_read8"
 CONF_DEVICE_ENERGY_READ = "energy_read"
 
 #ZUSATZ SENSOREN
-ENUM_IN_STATE_WATER_PUMP = "warm_water_pump"
 CONF_DEVICE_FILTER_WARNING = "filter_warning"
 CONF_DEVICE_FILTER_CLEAN = "filter_clean"
 CONF_DEVICE_SAT_TEMP_HIGH_PRESSURE = "sat_temp_high_pressure"
@@ -691,7 +690,6 @@ DEVICE_SCHEMA = cv.Schema(
         cv.Optional(CONF_DEVICE_TARGET_OFFSET): NUMBER_SCHEMA,
         cv.Optional(CONF_DEVICE_POWER): switch.switch_schema(Samsung_AC_Switch),
         cv.Optional(CONF_DEVICE_POWER_ZONE2): switch.switch_schema(Samsung_AC_Switch),
-        cv.Optional(ENUM_IN_STATE_WATER_PUMP): switch.switch_schema(Samsung_AC_Switch),
         cv.Optional(CONF_DEVICE_MAIN_SWITCH): switch.switch_schema(Samsung_AC_Switch),
         cv.Optional(CONF_DEVICE_QUIET_MODE): switch.switch_schema(Samsung_AC_Switch),
         cv.Optional(CONF_DEVICE_FSV_READ1): switch.switch_schema(Samsung_AC_Switch),
@@ -747,7 +745,6 @@ DEVICE_SCHEMA = cv.Schema(
             CUSTOM_SENSOR_SCHEMA
         ),
         # keep CUSTOM_SENSOR_KEYS in sync with these
-        cv.Optional(ENUM_IN_STATE_WATER_PUMP): switch.switch_schema(Samsung_AC_Switch),
         cv.Optional(CONF_DEVICE_WATER_TEMPERATURE): temperature_sensor_schema(0x4237),
         cv.Optional(CONF_DEVICE_ROOM_HUMIDITY): humidity_sensor_schema(0x4038),
         cv.Optional(
@@ -919,7 +916,6 @@ async def to_code(config):
         device_actions = {
             CONF_DEVICE_POWER: (switch.new_switch, var_dev.set_power_switch),
             CONF_DEVICE_POWER_ZONE2: (switch.new_switch, var_dev.set_power_zone2_switch),
-            ENUM_IN_STATE_WATER_PUMP: (switch.new_switch, var_dev.set_water_pump_switch),
             CONF_DEVICE_MAIN_SWITCH: (switch.new_switch, var_dev.set_main_switch_switch),
             CONF_DEVICE_QUIET_MODE: (switch.new_switch, var_dev.set_quiet_mode_switch),
             CONF_DEVICE_RFSV1011: (switch.new_switch, var_dev.set_rfsv1011_switch),

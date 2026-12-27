@@ -159,7 +159,6 @@ namespace esphome
       Samsung_AC_Number *target_offset{nullptr};
       Samsung_AC_Switch *power{nullptr};
       Samsung_AC_Switch *power_zone2{nullptr};
-      Samsung_AC_Switch *water_pump{nullptr};
       Samsung_AC_Switch *main_switch{nullptr};
       Samsung_AC_Switch *quiet_mode{nullptr};
       Samsung_AC_Switch *rfsv1011{nullptr};
@@ -555,16 +554,6 @@ namespace esphome
         {
           ProtocolRequest request;
           request.power_zone2 = value;
-          publish_request(request);
-        };
-      }
-      void set_water_pump_switch(Samsung_AC_Switch *switch_)
-      {
-        water_pump = switch_;
-        water_pump->write_state_ = [this](bool value)
-        {
-          ProtocolRequest request;
-          request.water_pump = value;
           publish_request(request);
         };
       }
@@ -2600,7 +2589,6 @@ namespace esphome
 
       optional<bool> _cur_power;
       optional<bool> _cur_power_zone2;
-      optional<bool> _cur_water_pump;
       optional<bool> _cur_main_switch;
       optional<bool> _cur_quiet_mode;
       optional<bool> _cur_operation;
@@ -2638,14 +2626,7 @@ namespace esphome
         if (climate != nullptr)
           calc_and_publish_mode();
       }
-
-      void update_water_pump(bool value)
-      {
-        _cur_water_pump = value;
-        if (water_pump != nullptr)
-          water_pump->publish_state(value);
-          calc_and_publish_mode();
-      }
+      
       void update_main_switch(bool value)
       {
         _cur_main_switch = value;
