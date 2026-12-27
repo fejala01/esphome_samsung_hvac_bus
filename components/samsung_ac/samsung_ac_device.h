@@ -143,6 +143,7 @@ namespace esphome
       sensor::Sensor *outdoor_temperature{nullptr};
       sensor::Sensor *indoor_eva_in_temperature{nullptr};
       sensor::Sensor *indoor_eva_out_temperature{nullptr};
+      sensor::Sensor *flow_return_temperature{nullptr};
       sensor::Sensor *error_code{nullptr};
       sensor::Sensor *ventilator{nullptr};
       sensor::Sensor *waterpump_pwm{nullptr};
@@ -515,6 +516,11 @@ namespace esphome
       void set_indoor_eva_out_temperature_sensor(sensor::Sensor *sensor)
       {
         indoor_eva_out_temperature = sensor;
+      }
+
+      void set_flow_return_temperature_sensor(sensor::Sensor *sensor)
+      {
+        flow_return_temperature = sensor;
       }
 
       void update_custom_sensor(uint16_t message_number, float value)
