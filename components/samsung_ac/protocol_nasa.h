@@ -103,6 +103,7 @@ namespace esphome
 
             //Zusätzliche SENSOREN
             VAR_in_3way_valve = 0x4067,
+            VAR_in_2way_valve = 0x408A,
             VAR_in_deice_status = 0x402E,
             VAR_out_compressor_status = 0x8010,
             ENUM_IN_STATE_WATER_PUMP = 0x4089,

@@ -424,6 +424,10 @@ namespace esphome
       {
         three_way_valve = sensor;
       }
+      void set_2way_valve_sensor(sensor::Sensor *sensor)
+      {
+        two_way_valve = sensor;
+      }
       void set_temp_mixing_valve_sensor(sensor::Sensor *sensor)
       {
         temp_mixing_valve = sensor;

@@ -109,6 +109,7 @@ namespace esphome
             virtual void set_filter_warning(const std::string address, float value) = 0;
             virtual void set_filter_clean(const std::string address, float value) = 0;
             virtual void set_3way_valve(const std::string address, float value) = 0;
+            virtual void set_2way_valve(const std::string address, float value) = 0;
             virtual void set_temp_mixing_valve(const std::string address, float value) = 0;
             virtual void set_waterflow(const std::string address, float value) = 0;
             virtual void set_coolant(const std::string address, float value) = 0;

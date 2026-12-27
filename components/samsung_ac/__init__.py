@@ -116,6 +116,7 @@ CONF_DEVICE_OPERATION_MODE_EXT = "operation_mode_ext"
 CONF_DEVICE_OPERATION_MODE_REAL = "operation_mode_real"
 CONF_DEVICE_WATER_PRESSURE = "water_pressure"
 CONF_DEVICE_3WAY_VALVE = "3way_valve"
+CONF_DEVICE_2WAY_VALVE = "2way_valve"
 CONF_DEVICE_TEMP_MIXING_VALVE = "temp_mixing_valve"
 CONF_DEVICE_WATER_TEMPERATURE_OUT = "water_temperature_out"
 CONF_DEVICE_DEICE_STATUS = "deice_status"
@@ -485,6 +486,9 @@ DEVICE_SCHEMA = cv.Schema(
         cv.Optional(CONF_DEVICE_3WAY_VALVE): sensor.sensor_schema(
             icon="mdi:valve",
         ),
+        cv.Optional(CONF_DEVICE_2WAY_VALVE): sensor.sensor_schema(
+                    icon="mdi:valve",
+                ),
         cv.Optional(CONF_DEVICE_OUTDOOR_TEMPERATURE): sensor.sensor_schema(
             unit_of_measurement=UNIT_CELSIUS,
             accuracy_decimals=1,
@@ -570,8 +574,8 @@ DEVICE_SCHEMA = cv.Schema(
             icon="mdi:engine",
         ),
         cv.Optional(ENUM_IN_STATE_WATER_PUMP): sensor.sensor_schema(
-                    icon="mdi:water",
-                ),
+                    icon="mdi:pump",
+        ),
         cv.Optional(CONF_DEVICE_CURRENT_TEMP_ZONE2): sensor.sensor_schema(
             unit_of_measurement=UNIT_CELSIUS,
             accuracy_decimals=1,
@@ -1029,6 +1033,10 @@ async def to_code(config):
                 sensor.new_sensor,
                 var_dev.set_3way_valve_sensor,
             ),
+            CONF_DEVICE_2WAY_VALVE: (
+                            sensor.new_sensor,
+                            var_dev.set_2way_valve_sensor,
+                        ),
             CONF_DEVICE_WATERFLOW: (
                 sensor.new_sensor,
                 var_dev.set_waterflow_sensor,
@@ -1082,9 +1090,9 @@ async def to_code(config):
                 var_dev.set_compressor_status_sensor,
             ),
             ENUM_IN_STATE_WATER_PUMP: (
-                            sensor.new_sensor,
-                            var_dev.set_water_pump_sensor,
-                        ),
+                sensor.new_sensor,
+                var_dev.set_water_pump_sensor,
+            ),
             CONF_DEVICE_DEICE_MODE: (
                 sensor.new_sensor,
                 var_dev.set_deice_mode_sensor,
