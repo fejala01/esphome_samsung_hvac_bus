@@ -419,7 +419,7 @@ namespace esphome
             if (request.water_pump)
             {
                 packet = Packet::createa_partial(Address::parse(address), DataType::Request);
-                MessageSet water_pump(MessageNumber::ENUM_in_water_pump);
+                MessageSet water_pump(MessageNumber::ENUM_in_operation_water_pump);
                 water_pump.value = request.water_pump.value() ? 1 : 0;
                 packet.messages.push_back(water_pump);
             }
