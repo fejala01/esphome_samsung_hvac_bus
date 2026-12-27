@@ -120,6 +120,7 @@ namespace esphome
       sensor::Sensor *filter_warning{nullptr};
       sensor::Sensor *filter_clean{nullptr};
       sensor::Sensor *three_way_valve{nullptr};
+      sensor::Sensor *two_way_valve{nullptr};
       sensor::Sensor *temp_mixing_valve{nullptr};
       sensor::Sensor *waterflow{nullptr};
       sensor::Sensor *coolant{nullptr};
