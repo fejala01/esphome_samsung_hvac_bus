@@ -138,6 +138,7 @@ namespace esphome
       sensor::Sensor *operation_mode_ext{nullptr};
       sensor::Sensor *deice_status{nullptr};
       sensor::Sensor *compressor_status{nullptr};
+      sensor::Sensor *water_pump{nullptr};
       sensor::Sensor *outdoor_temperature{nullptr};
       sensor::Sensor *indoor_eva_in_temperature{nullptr};
       sensor::Sensor *indoor_eva_out_temperature{nullptr};
@@ -478,6 +479,10 @@ namespace esphome
       void set_compressor_status_sensor(sensor::Sensor *sensor)
       {
         compressor_status = sensor;
+      }
+      void set_water_pump_sensor(sensor::Sensor *sensor)
+      {
+        water_pump = sensor;
       }
       void set_deice_mode_sensor(sensor::Sensor *sensor)
       {
@@ -2626,7 +2631,7 @@ namespace esphome
         if (climate != nullptr)
           calc_and_publish_mode();
       }
-      
+
       void update_main_switch(bool value)
       {
         _cur_main_switch = value;

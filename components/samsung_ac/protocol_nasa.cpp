@@ -2045,6 +2045,13 @@ namespace esphome
                 target->set_compressor_status(source, temp);
                 break;
             }
+            case MessageNumber::ENUM_IN_STATE_WATER_PUMP: 
+            {
+                int temp = (int)message.value;
+                LOG_MESSAGE(ENUM_IN_STATE_WATER_PUMP, temp, source, dest);
+                target->set_water_pump(source, temp);
+                break;
+            }
             case MessageNumber::VAR_in_operation_mode_real: 
             {
                 int temp = (int)message.value;

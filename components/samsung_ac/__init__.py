@@ -110,6 +110,7 @@ CONF_DEVICE_WATER_LAW_TARGET = "water_law_target"
 CONF_DEVICE_EVI_BYPASS_VALVE = "evi_bypass_valve"
 CONF_DEVICE_DISCHARGE_TEMP = "discharge_temp"
 CONF_DEVICE_COMPRESSOR_STATUS = "compressor_status"
+ENUM_IN_STATE_WATER_PUMP = "water_pump"
 CONF_DEVICE_COOLANT = "coolant"
 CONF_DEVICE_OPERATION_MODE_EXT = "operation_mode_ext"
 CONF_DEVICE_OPERATION_MODE_REAL = "operation_mode_real"
@@ -568,6 +569,9 @@ DEVICE_SCHEMA = cv.Schema(
         cv.Optional(CONF_DEVICE_COMPRESSOR_STATUS): sensor.sensor_schema(
             icon="mdi:engine",
         ),
+        cv.Optional(ENUM_IN_STATE_WATER_PUMP): sensor.sensor_schema(
+                    icon="mdi:water",
+                ),
         cv.Optional(CONF_DEVICE_CURRENT_TEMP_ZONE2): sensor.sensor_schema(
             unit_of_measurement=UNIT_CELSIUS,
             accuracy_decimals=1,
@@ -1077,6 +1081,10 @@ async def to_code(config):
                 sensor.new_sensor,
                 var_dev.set_compressor_status_sensor,
             ),
+            ENUM_IN_STATE_WATER_PUMP: (
+                            sensor.new_sensor,
+                            var_dev.set_water_pump,
+                        ),
             CONF_DEVICE_DEICE_MODE: (
                 sensor.new_sensor,
                 var_dev.set_deice_mode_sensor,
