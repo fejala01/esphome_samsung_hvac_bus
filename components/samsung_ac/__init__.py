@@ -1083,7 +1083,7 @@ async def to_code(config):
             ),
             ENUM_IN_STATE_WATER_PUMP: (
                             sensor.new_sensor,
-                            var_dev.set_water_pump,
+                            var_dev.set_water_pump_sensor,
                         ),
             CONF_DEVICE_DEICE_MODE: (
                 sensor.new_sensor,
