@@ -2644,7 +2644,6 @@ namespace esphome
         _cur_water_pump = value;
         if (water_pump != nullptr)
           water_pump->publish_state(value);
-      }
           calc_and_publish_mode();
       }
       void update_main_switch(bool value)
