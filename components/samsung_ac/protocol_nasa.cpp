@@ -2977,10 +2977,10 @@ namespace esphome
                 target->set_indoor_eva_out_temperature(source, temp);
                 break;
             }
-            case MessageNumber::VAR_IN_TEMP_WATER_IN_F:
+            case MessageNumber::VAR_IN_TEMP_WATER_OUT_F:
             {
                 double temp = ((int16_t)message.value) / 10.0;
-                LOG_MESSAGE(VAR_IN_TEMP_WATER_IN_F, temp, source, dest);
+                LOG_MESSAGE(VAR_IN_TEMP_WATER_OUT_F, temp, source, dest);
                 target->set_flow_return_temperature(source, temp);
                 break;
             }
