@@ -527,6 +527,10 @@ namespace esphome
       {
         indoor_eva_out_temperature = sensor;
       }
+      void set_outdoor_condout_temperature_sensor(sensor::Sensor *sensor)
+      {
+        outdoor_condout_temperature = sensor;
+      }
 
       void set_flow_return_temperature_sensor(sensor::Sensor *sensor)
       {
