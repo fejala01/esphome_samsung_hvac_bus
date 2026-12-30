@@ -102,7 +102,7 @@ namespace esphome
             VAR_in_target_offset = 0x4248,
 
             //Zusätzliche SENSOREN
-            VAR_in_temp_water_out_f = 0x4238,
+            VAR_in_temp_water_in_f = 0x4236,
             VAR_in_3way_valve = 0x4067,
             VAR_in_2way_valve = 0x408A,
             VAR_in_deice_status = 0x402E,
