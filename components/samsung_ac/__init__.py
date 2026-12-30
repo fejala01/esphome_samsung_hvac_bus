@@ -66,6 +66,7 @@ CONF_DEVICE_OUTDOOR_TEMPERATURE = "outdoor_temperature"
 CONF_DEVICE_INDOOR_EVA_IN_TEMPERATURE = "indoor_eva_in_temperature"
 CONF_DEVICE_INDOOR_EVA_OUT_TEMPERATURE = "indoor_eva_out_temperature"
 VAR_OUT_SENSOR_CONDOUT = "outdoor_cond_out_temperature"
+VAR_OUT_SENSOR_SUCTION = "outdoor_comp_suction_temperature"
 VAR_IN_TEMP_WATER_IN_F = "flow_return_temperature"
 CONF_DEVICE_WATER_TEMPERATURE = "water_temperature"
 CONF_DEVICE_WATER_TARGET_TEMPERATURE = "water_target_temperature"
@@ -619,6 +620,12 @@ DEVICE_SCHEMA = cv.Schema(
             device_class=DEVICE_CLASS_TEMPERATURE,
             state_class=STATE_CLASS_MEASUREMENT,
         ),
+        cv.Optional(VAR_OUT_SENSOR_SUCTION): sensor.sensor_schema(
+            unit_of_measurement=UNIT_CELSIUS,
+            accuracy_decimals=1,
+            device_class=DEVICE_CLASS_TEMPERATURE,
+            state_class=STATE_CLASS_MEASUREMENT,
+        ),
         cv.Optional(VAR_IN_TEMP_WATER_IN_F): sensor.sensor_schema(
                     unit_of_measurement=UNIT_CELSIUS,
                     accuracy_decimals=1,
@@ -1167,6 +1174,10 @@ async def to_code(config):
             VAR_OUT_SENSOR_CONDOUT: (
                 sensor.new_sensor,
                 var_dev.set_outdoor_condout_temperature_sensor,
+            ),
+            VAR_OUT_SENSOR_SUCTION: (
+                sensor.new_sensor,
+                var_dev.set_outdoor_suction_temperature_sensor,
             ),
             VAR_IN_TEMP_WATER_IN_F: (
                             sensor.new_sensor,

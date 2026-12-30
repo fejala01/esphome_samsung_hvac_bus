@@ -299,6 +299,11 @@ namespace esphome
         execute_if_device_exists(address, [value](Samsung_AC_Device *dev)
                                  { dev->update_sensor_state(dev->outdoor_condout_temperature, value); });
       }
+      void set_outdoor_suction_temperature(const std::string address, float value) override
+      {
+        execute_if_device_exists(address, [value](Samsung_AC_Device *dev)
+                                 { dev->update_sensor_state(dev->outdoor_suction_temperature, value); });
+      }
 
       void set_flow_return_temperature(const std::string address, float value) override
       {

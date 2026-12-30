@@ -2998,6 +2998,13 @@ namespace esphome
                 target->set_outdoor_condout_temperature(source, temp);
                 break;
             }
+            case MessageNumber::VAR_out_sensor_suction:
+            {
+                double temp = ((int16_t)message.value) / 10.0;
+                LOG_MESSAGE(VAR_out_sensor_suction, temp, source, dest);
+                target->set_outdoor_suction_temperature(source, temp);
+                break;
+            }
             
             case MessageNumber::VAR_in_temp_water_in_f:
             {
