@@ -1071,7 +1071,7 @@ async def to_code(config):
             ),
             VAR_OUT_SENSOR_HIGHPRESS: (
                 sensor.new_sensor,
-                var_dev.set_outdoor_high_pressure_sensor,
+                var_dev.set_outdoor_highpress_sensor,
             ),
             CONF_DEVICE_COMPRESSOR_FREQUENCY_TARGET: (
                 sensor.new_sensor,
