@@ -145,6 +145,7 @@ namespace esphome
       sensor::Sensor *outdoor_temperature{nullptr};
       sensor::Sensor *indoor_eva_in_temperature{nullptr};
       sensor::Sensor *indoor_eva_out_temperature{nullptr};
+      sensor::Sensor *outdoor_condout_temperature{nullptr};
       sensor::Sensor *flow_return_temperature{nullptr};
       sensor::Sensor *error_code{nullptr};
       sensor::Sensor *ventilator{nullptr};
