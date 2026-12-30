@@ -1166,7 +1166,7 @@ async def to_code(config):
             ),
             VAR_OUT_SENSOR_CONDOUT: (
                 sensor.new_sensor,
-                var_dev.set_outdoor_cond_out_temperature_sensor,
+                var_dev.set_outdoor_condout_temperature_sensor,
             ),
             VAR_IN_TEMP_WATER_IN_F: (
                             sensor.new_sensor,
