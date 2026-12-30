@@ -127,6 +127,7 @@ namespace esphome
       sensor::Sensor *compressor_frequency{nullptr};
       sensor::Sensor *compressor_frequency_order{nullptr};
       sensor::Sensor *out_highpress{nullptr};
+      sensor::Sensor *out_lowpress{nullptr};
       sensor::Sensor *compressor_frequency_target{nullptr};
       sensor::Sensor *energy_produced_lifetime{nullptr};
       sensor::Sensor *energy_produced_now{nullptr};
@@ -454,6 +455,10 @@ namespace esphome
       void set_out_highpress_sensor(sensor::Sensor *sensor)
       {
         out_highpress = sensor;
+      }
+      void set_out_lowpress_sensor(sensor::Sensor *sensor)
+      {
+        out_lowpress = sensor;
       }
       void set_compressor_frequency_target_sensor(sensor::Sensor *sensor)
       {

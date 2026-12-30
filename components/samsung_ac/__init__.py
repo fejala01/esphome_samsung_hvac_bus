@@ -132,6 +132,7 @@ CONF_DEVICE_COMPRESSOR_FREQUENCY = "compressor_frequency"
 CONF_DEVICE_COMPRESSOR_FREQUENCY_TARGET = "compressor_frequency_target"
 CONF_DEVICE_COMPRESSOR_FREQUENCY_ORDER = "compressor_frequency_order"
 VAR_OUT_SENSOR_HIGHPRESS = "outdoor_high_pressure"
+VAR_OUT_SENSOR_LOWPRESS = "outdoor_low_pressure"
 CONF_DEVICE_WATERFLOW = "waterflow"
 CONF_DEVICE_WATERPUMP_PWM = "waterpump_pwm"
 CONF_DEVICE_VENTILATOR = "ventilator"
@@ -529,9 +530,15 @@ DEVICE_SCHEMA = cv.Schema(
             accuracy_decimals=0,
             device_class=DEVICE_CLASS_PRESSURE,
             state_class=STATE_CLASS_MEASUREMENT,
-            icon="mdi:engine",
+            icon="mdi:gauge-full",
         ),
-
+        cv.Optional(VAR_OUT_SENSOR_LOWPRESS): sensor.sensor_schema(
+            unit_of_measurement="kPa",
+            accuracy_decimals=0,
+            device_class=DEVICE_CLASS_PRESSURE,
+            state_class=STATE_CLASS_MEASUREMENT,
+            icon="mdi:gauge-empty",
+        ),
         cv.Optional(CONF_DEVICE_COMPRESSOR_FREQUENCY_TARGET): sensor.sensor_schema(
             unit_of_measurement="Hz",
             accuracy_decimals=0,
@@ -1072,6 +1079,10 @@ async def to_code(config):
             VAR_OUT_SENSOR_HIGHPRESS: (
                 sensor.new_sensor,
                 var_dev.set_out_highpress_sensor,
+            ),
+            VAR_OUT_SENSOR_LOWPRESS: (
+                sensor.new_sensor,
+                var_dev.set_out_lowpress_sensor,
             ),
             CONF_DEVICE_COMPRESSOR_FREQUENCY_TARGET: (
                 sensor.new_sensor,

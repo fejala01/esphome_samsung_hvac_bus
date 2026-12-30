@@ -121,6 +121,7 @@ namespace esphome
             VAR_out_compressor_frequency = 0x8238,
             VAR_out_compressor_frequency_order = 0x8236,
             VAR_out_sensor_highpress = 0x8206,
+            VAR_out_sensor_lowpress = 0x8208,
             VAR_out_compressor_frequency_target = 0x8237,
             VAR_in_waterflow = 0x42E9,
             VAR_out_coolant = 0x808E,
