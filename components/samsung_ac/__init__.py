@@ -131,6 +131,7 @@ CONF_DEVICE_ENERGY_PRODUCED_NOW = "energy_produced_now"
 CONF_DEVICE_COMPRESSOR_FREQUENCY = "compressor_frequency"
 CONF_DEVICE_COMPRESSOR_FREQUENCY_TARGET = "compressor_frequency_target"
 CONF_DEVICE_COMPRESSOR_FREQUENCY_ORDER = "compressor_frequency_order"
+VAR_OUT_SENSOR_HIGHPRESS = "outdoor_high_pressure"
 CONF_DEVICE_WATERFLOW = "waterflow"
 CONF_DEVICE_WATERPUMP_PWM = "waterpump_pwm"
 CONF_DEVICE_VENTILATOR = "ventilator"
@@ -523,6 +524,14 @@ DEVICE_SCHEMA = cv.Schema(
             state_class=STATE_CLASS_MEASUREMENT,
             icon="mdi:engine",
         ),
+        cv.Optional(VAR_OUT_SENSOR_HIGHPRESS): sensor.sensor_schema(
+            unit_of_measurement="kPa",
+            accuracy_decimals=0,
+            device_class=DEVICE_CLASS_PRESSURE,
+            state_class=STATE_CLASS_MEASUREMENT,
+            icon="mdi:engine",
+        ),
+
         cv.Optional(CONF_DEVICE_COMPRESSOR_FREQUENCY_TARGET): sensor.sensor_schema(
             unit_of_measurement="Hz",
             accuracy_decimals=0,
@@ -1059,6 +1068,10 @@ async def to_code(config):
             CONF_DEVICE_COMPRESSOR_FREQUENCY_ORDER: (
                 sensor.new_sensor,
                 var_dev.set_compressor_frequency_order_sensor,
+            ),
+            VAR_OUT_SENSOR_HIGHPRESS: (
+                sensor.new_sensor,
+                var_dev.set_outdoor_high_pressure_sensor,
             ),
             CONF_DEVICE_COMPRESSOR_FREQUENCY_TARGET: (
                 sensor.new_sensor,

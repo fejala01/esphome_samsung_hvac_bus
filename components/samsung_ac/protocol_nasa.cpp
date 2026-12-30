@@ -1989,6 +1989,13 @@ namespace esphome
                 target->set_compressor_frequency_order(source, temp);
                 break;
             }
+            case MessageNumber::VAR_out_sensor_highpress: 
+            {
+                double temp = (double)message.value;
+                LOG_MESSAGE(VAR_out_sensor_highpress, temp, source, dest);
+                target->set_out_highpress(source, temp);
+                break;
+            }
             case MessageNumber::VAR_out_compressor_frequency_target: 
             {
                 double temp = (double)message.value;
