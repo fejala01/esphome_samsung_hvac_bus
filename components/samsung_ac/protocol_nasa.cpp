@@ -2997,7 +2997,7 @@ namespace esphome
                 LOG_MESSAGE(VAR_out_sensor_condout, temp, source, dest);
                 target->set_outdoor_condout_temperature(source, temp);
                 break;
-            }:
+            }
             
             case MessageNumber::VAR_in_temp_water_in_f:
             {
