@@ -115,6 +115,7 @@ namespace esphome
             virtual void set_coolant(const std::string address, float value) = 0;
             virtual void set_compressor_frequency(const std::string address, float value) = 0;
             virtual void set_out_highpress(const std::string address, float value) = 0;
+            virtual void set_compressor_frequency_order(const std::string address, float value) = 0;
             virtual void set_compressor_frequency_target(const std::string address, float value) = 0;
             virtual void set_energy_produced_lifetime(const std::string address, float value) = 0;
             virtual void set_energy_produced_now(const std::string address, float value) = 0;
